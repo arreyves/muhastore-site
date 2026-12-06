@@ -15,10 +15,19 @@ const quicksand = Quicksand({ subsets: ['latin'], variable: '--font-quicksand', 
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: { default: `Muha MEds - ${site.name}`, template: `%s - ${site.name}` },
-  description: site.tagline,
-  // favicon + apple touch icon: app/icon.png and app/apple-icon.png (resized from site.favicon)
-  openGraph: { siteName: site.name, type: 'website' },
+  title: {
+    default: `${site.name} | Shop Authentic Muha Meds Online`,
+    template: `%s | ${site.name}`,
+  },
+  description: site.tagline || 'Shop high-quality Muha Meds cartridges, 2G disposables, flower, and infused pre-rolls online with fast, secure delivery.',
+  alternates: {
+    canonical: './',
+  },
+  openGraph: {
+    siteName: site.name,
+    type: 'website',
+    url: SITE_URL,
+  },
 };
 
 // viewport-fit=cover makes env(safe-area-inset-*) report real values on notched iPhones
